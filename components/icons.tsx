@@ -192,3 +192,28 @@ export function LockIcon(props: IconProps) {
     </Stroke>
   );
 }
+export function ChevronLeftIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="m14.5 6-6 6 6 6" />
+    </Stroke>
+  );
+}
+
+export function ChevronRightIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="m9.5 6 6 6-6 6" />
+    </Stroke>
+  );
+}
+
+export function GlobeIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M3.5 12h17" />
+      <path d="M12 3.5c2.3 2.3 3.5 5.2 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.2-3.5-8.5S9.7 5.8 12 3.5Z" />
+    </Stroke>
+  );
+}
