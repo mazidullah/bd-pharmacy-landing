@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="BD Pharmacy">
+  <defs>
+    <linearGradient id="bdp-tile" x1="6" y1="2" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#17ad7c"/>
+      <stop offset="0.52" stop-color="#0d8f7c"/>
+      <stop offset="1" stop-color="#0a6168"/>
+    </linearGradient>
+    <radialGradient id="bdp-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(16 12) rotate(48) scale(46)">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="url(#bdp-tile)"/>
+  <rect width="64" height="64" rx="17" fill="url(#bdp-glow)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="16.25" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+  <g fill="#ffffff">
+    <path d="M25.5 17.5A6.5 6.5 0 0 1 38.5 17.5V21.5L21.5 38.5H17.5A6.5 6.5 0 0 1 17.5 25.5H25.5Z"/>
+    <path d="M38.5 46.5A6.5 6.5 0 0 1 25.5 46.5V42.5L42.5 25.5H46.5A6.5 6.5 0 0 1 46.5 38.5H38.5Z"/>
+  </g>
+  <circle cx="32" cy="32" r="2.5" fill="#d7fbee"/>
+</svg>
