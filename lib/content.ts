@@ -92,6 +92,40 @@ export type SiteContent = {
     title: string;
     items: { q: string; a: string }[];
   };
+  contact: {
+    eyebrow: string;
+    title: string;
+    lede: string;
+    formAria: string;
+    form: {
+      name: string;
+      namePlaceholder: string;
+      phone: string;
+      phonePlaceholder: string;
+      email: string;
+      emailPlaceholder: string;
+      message: string;
+      messagePlaceholder: string;
+      submit: string;
+      sending: string;
+      successTitle: string;
+      successBody: string;
+      errorTitle: string;
+      error: string;
+      validation: string;
+      note: string;
+      notConfigured: string;
+    };
+    developer: {
+      eyebrow: string;
+      nameLabel: string;
+      phoneLabel: string;
+      role: string;
+      call: string;
+      whatsapp: string;
+      availability: string;
+    };
+  };
   footer: {
     brandText: string;
     product: string;
@@ -100,6 +134,7 @@ export type SiteContent = {
     githubRepo: string;
     githubReleases: string;
     faq: string;
+    contact: string;
     /** `{year}` is replaced with the current year. */
     copyright: string;
     builtWith: string;
@@ -136,6 +171,7 @@ const EN: SiteContent = {
       { href: '#modules', label: 'Modules' },
       { href: '#download', label: 'Download' },
       { href: '#faq', label: 'FAQ' },
+      { href: '#contact', label: 'Contact' },
     ],
     githubAria: 'BD Pharmacy on GitHub',
     githubTitle: 'View on GitHub',
@@ -362,6 +398,40 @@ const EN: SiteContent = {
       },
     ],
   },
+  contact: {
+    eyebrow: 'Contact us',
+    title: 'Questions, feedback or a custom setup?',
+    lede: 'Send a message and the developer will get back to you. For a quick answer, call or message on WhatsApp.',
+    formAria: 'Contact form',
+    form: {
+      name: 'Your name',
+      namePlaceholder: 'e.g. Rahim Uddin',
+      phone: 'Mobile number',
+      phonePlaceholder: '01XXXXXXXXX',
+      email: 'Email (optional)',
+      emailPlaceholder: 'you@example.com',
+      message: 'Message',
+      messagePlaceholder: 'Tell us about your pharmacy or ask a question…',
+      submit: 'Send message',
+      sending: 'Sending…',
+      successTitle: 'Message sent',
+      successBody: 'Thanks for reaching out. We will contact you soon.',
+      errorTitle: 'Message not sent',
+      error: 'Could not send your message. Please try again, or call or WhatsApp us instead.',
+      validation: 'Please fill in your name, mobile number and message.',
+      note: 'Your message is stored securely and only the developer can read it.',
+      notConfigured: 'Online messaging is not set up yet. Please call or WhatsApp us instead.',
+    },
+    developer: {
+      eyebrow: 'Developer',
+      nameLabel: 'Developer',
+      phoneLabel: 'Mobile',
+      role: 'Developer, BD Pharmacy',
+      call: 'Call now',
+      whatsapp: 'WhatsApp',
+      availability: 'Available for support, customisation and new feature requests.',
+    },
+  },
   footer: {
     brandText:
       'Offline-first pharmacy management for Windows — billing, stock, expiry, staff, finance and backups in one desktop app.',
@@ -371,11 +441,13 @@ const EN: SiteContent = {
       { href: '#screenshots', label: 'Screenshots' },
       { href: '#modules', label: 'Modules' },
       { href: '#download', label: 'Download' },
+      { href: '#contact', label: 'Contact' },
     ],
     links: 'Links',
     githubRepo: 'GitHub repository',
     githubReleases: 'GitHub Releases',
     faq: 'FAQ',
+    contact: 'Contact us',
     copyright: '© {year} BD Pharmacy.',
     builtWith: 'Built with Electron, React, TypeScript & SQLite.',
   },
@@ -412,6 +484,7 @@ const BN: SiteContent = {
       { href: '#modules', label: 'মডিউল' },
       { href: '#download', label: 'ডাউনলোড' },
       { href: '#faq', label: 'প্রশ্নোত্তর' },
+      { href: '#contact', label: 'যোগাযোগ' },
     ],
     githubAria: 'GitHub-এ BD Pharmacy',
     githubTitle: 'GitHub-এ দেখুন',
@@ -638,6 +711,40 @@ const BN: SiteContent = {
       },
     ],
   },
+  contact: {
+    eyebrow: 'যোগাযোগ',
+    title: 'প্রশ্ন, মতামত বা কাস্টম সেটআপ দরকার?',
+    lede: 'নিচের ফর্মে বার্তা পাঠান, ডেভেলপার আপনার সাথে যোগাযোগ করবেন। দ্রুত উত্তর চাইলে সরাসরি কল বা WhatsApp করুন।',
+    formAria: 'যোগাযোগ ফর্ম',
+    form: {
+      name: 'আপনার নাম',
+      namePlaceholder: 'যেমন: রহিম উদ্দিন',
+      phone: 'মোবাইল নম্বর',
+      phonePlaceholder: '01XXXXXXXXX',
+      email: 'ইমেইল (ঐচ্ছিক)',
+      emailPlaceholder: 'you@example.com',
+      message: 'বার্তা',
+      messagePlaceholder: 'আপনার ফার্মেসি সম্পর্কে বলুন বা প্রশ্ন লিখুন…',
+      submit: 'বার্তা পাঠান',
+      sending: 'পাঠানো হচ্ছে…',
+      successTitle: 'বার্তা পাঠানো হয়েছে',
+      successBody: 'যোগাযোগ করার জন্য ধন্যবাদ। শিগগিরই আমরা যোগাযোগ করব।',
+      errorTitle: 'বার্তা পাঠানো হয়নি',
+      error: 'বার্তা পাঠানো যায়নি। আবার চেষ্টা করুন, অথবা সরাসরি কল বা WhatsApp করুন।',
+      validation: 'আপনার নাম, মোবাইল নম্বর ও বার্তা লিখুন।',
+      note: 'আপনার বার্তা নিরাপদে সংরক্ষিত হয় এবং শুধু ডেভেলপার পড়তে পারেন।',
+      notConfigured: 'অনলাইনে বার্তা পাঠানোর ব্যবস্থা এখনো চালু হয়নি। সরাসরি কল বা WhatsApp করুন।',
+    },
+    developer: {
+      eyebrow: 'ডেভেলপার',
+      nameLabel: 'ডেভেলপার',
+      phoneLabel: 'মোবাইল',
+      role: 'ডেভেলপার, BD Pharmacy',
+      call: 'কল করুন',
+      whatsapp: 'WhatsApp',
+      availability: 'সাপোর্ট, কাস্টমাইজেশন ও নতুন ফিচারের জন্য যোগাযোগ করতে পারেন।',
+    },
+  },
   footer: {
     brandText:
       'Windows-এর জন্য অফলাইন-ফার্স্ট ফার্মেসি ম্যানেজমেন্ট — বিলিং, স্টক, মেয়াদ, কর্মী, হিসাব আর ব্যাকআপ এক ডেস্কটপ অ্যাপে।',
@@ -647,11 +754,13 @@ const BN: SiteContent = {
       { href: '#screenshots', label: 'স্ক্রিনশট' },
       { href: '#modules', label: 'মডিউল' },
       { href: '#download', label: 'ডাউনলোড' },
+      { href: '#contact', label: 'যোগাযোগ' },
     ],
     links: 'লিংক',
     githubRepo: 'GitHub রিপোজিটরি',
     githubReleases: 'GitHub Releases',
     faq: 'প্রশ্নোত্তর',
+    contact: 'যোগাযোগ করুন',
     copyright: '© {year} BD Pharmacy।',
     builtWith: 'Electron, React, TypeScript ও SQLite দিয়ে তৈরি।',
   },

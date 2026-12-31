@@ -47,6 +47,22 @@ Open Graph image paths are relative. To resolve them to absolute URLs (and emit 
 NEXT_PUBLIC_SITE_URL=https://your-domain.example npm run build
 ```
 
+## Contact form (Supabase)
+
+The "Contact us" section on both language pages has a message form (name, mobile, optional email, message) and a developer card (photo, name, mobile, call and WhatsApp buttons). Messages are inserted into a Supabase table called `contact_messages`.
+
+1. **Create the table.** Open your Supabase project → **SQL Editor** → new query, paste `supabase/contact_messages.sql` and run it. It creates the table, enables Row Level Security and allows the public key to **insert only** — nobody with the public key can read, edit or delete messages. Read messages in the Supabase dashboard under **Table Editor → contact_messages**.
+2. **Add the keys.** Copy `.env.example` to `.env.local` and fill in **Project Settings → API**:
+
+   ```bash
+   NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon-or-publishable-key>
+   ```
+
+   Use the public anon / publishable key, never the `service_role` key. On Vercel, add the same two variables under Project → Settings → Environment Variables (for Production, Preview and Development) and redeploy, because `NEXT_PUBLIC_*` values are baked in at build time. Without these variables the form shows an "Online messaging is not set up yet" note and visitors are pointed to phone/WhatsApp.
+
+Developer details (name, phone, WhatsApp number, photo) live in `DEVELOPER` in `lib/site.ts`; the photo is `public/developer.jpg`. The same person's credit is shown in the desktop app's Settings page, so keep the two in sync.
+
 ## Analytics (Vercel Web Analytics)
 
 The page uses [Vercel Web Analytics](https://vercel.com/docs/analytics) through the `@vercel/analytics` package. `<Analytics />` from `@vercel/analytics/next` is rendered in both root layouts (`app/(en)/layout.tsx` and `app/(bn)/layout.tsx`), so page views are tracked for the English and Bengali pages alike.
@@ -59,9 +75,13 @@ The page uses [Vercel Web Analytics](https://vercel.com/docs/analytics) through 
 
 | Path | Purpose |
 | --- | --- |
-| `lib/content.ts` | All copy for both languages: `SITE_CONTENT` (`en`, `bn`), the `SiteContent` type and `getContent(locale)`. Sections: hero, stats, features, screenshots (titles + blurbs), modules, download, FAQ, footer, metadata |
-| `lib/site.ts` | GitHub / Releases URLs and the ordered screenshot slugs: `SCREENSHOT_SLUGS`, `ShotSlug`, `screenshotSrc(slug)` |
-| `components/landing-page.tsx` | Server component that renders the whole page (hero, stats, features, gallery, modules, download, FAQ, footer) from the content object |
+| `lib/content.ts` | All copy for both languages: `SITE_CONTENT` (`en`, `bn`), the `SiteContent` type and `getContent(locale)`. Sections: hero, stats, features, screenshots (titles + blurbs), modules, download, FAQ, contact, footer, metadata |
+| `lib/site.ts` | GitHub / Releases URLs, the ordered screenshot slugs (`SCREENSHOT_SLUGS`, `ShotSlug`, `screenshotSrc(slug)`) and developer contact details (`DEVELOPER`) |
+| `components/landing-page.tsx` | Server component that renders the whole page (hero, stats, features, gallery, modules, download, FAQ, contact, footer) from the content object |
+| `components/contact-section.tsx` | Client component: Contact us form (saves to Supabase) and developer card with photo, mobile, call and WhatsApp links |
+| `lib/supabase.ts` | Reads the `NEXT_PUBLIC_SUPABASE_*` env vars and inserts a message into `contact_messages` through Supabase's REST API |
+| `supabase/contact_messages.sql` | One-time SQL for the Supabase SQL Editor: table, constraints and insert-only RLS policy |
+| `public/developer.jpg` | Developer photo shown in the developer card |
 | `app/(en)/layout.tsx`, `app/(en)/page.tsx` | English root layout (metadata, Open Graph / Twitter tags) and page |
 | `app/(bn)/layout.tsx`, `app/(bn)/bn/page.tsx` | Bengali root layout (metadata, Open Graph / Twitter tags) and page |
 | `app/globals.css` | Full design system, responsive breakpoints, Bengali typography overrides (`html[lang="bn"]`) and reduced-motion handling |

@@ -1,6 +1,7 @@
 import type { ComponentType, SVGProps } from 'react';
 import { SiteHeader } from '@/components/site-header';
 import { ScreenshotGallery } from '@/components/screenshot-gallery';
+import { ContactSection } from '@/components/contact-section';
 import {
   ArrowRightIcon,
   BellIcon,
@@ -241,6 +242,9 @@ export function LandingPage({ locale }: { locale: Locale }) {
             </div>
           </div>
         </section>
+
+        {/* ---------- Contact ---------- */}
+        <ContactSection content={content} />
       </main>
 
       <footer className="site-footer">
@@ -269,6 +273,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
               {footer.githubReleases}
             </a>
             <a href="#faq">{footer.faq}</a>
+            <a href="#contact">{footer.contact}</a>
           </div>
         </div>
         <div className="container footer-bottom">

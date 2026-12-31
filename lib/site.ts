@@ -26,3 +26,13 @@ export type ShotSlug = (typeof SCREENSHOT_SLUGS)[number];
 export function screenshotSrc(slug: ShotSlug): string {
   return `/screenshots/${slug}.png`;
 }
+
+/** Developer contact details shown in the landing page's Contact section. */
+export const DEVELOPER = {
+  name: 'Mazidullah Haque Bappy',
+  phoneDisplay: '01995-106573',
+  phoneHref: 'tel:+8801995106573',
+  whatsappNumber: '8801995106573',
+  whatsappUrl: 'https://wa.me/8801995106573',
+  photo: '/developer.jpg',
+} as const;
