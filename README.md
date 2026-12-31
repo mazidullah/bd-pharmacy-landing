@@ -47,6 +47,14 @@ Open Graph image paths are relative. To resolve them to absolute URLs (and emit 
 NEXT_PUBLIC_SITE_URL=https://your-domain.example npm run build
 ```
 
+## Analytics (Vercel Web Analytics)
+
+The page uses [Vercel Web Analytics](https://vercel.com/docs/analytics) through the `@vercel/analytics` package. `<Analytics />` from `@vercel/analytics/next` is rendered in both root layouts (`app/(en)/layout.tsx` and `app/(bn)/layout.tsx`), so page views are tracked for the English and Bengali pages alike.
+
+- On Vercel, the client script `/_vercel/insights/script.js` is served automatically once Web Analytics is enabled for the project in the Vercel dashboard; no extra config is needed in this repo.
+- On other static hosts the script request simply 404s and no data is collected; the page itself is unaffected.
+- The package is a client component, so the analytics script is not in the exported HTML — it is injected at runtime from the JavaScript bundle.
+
 ## Where things live
 
 | Path | Purpose |

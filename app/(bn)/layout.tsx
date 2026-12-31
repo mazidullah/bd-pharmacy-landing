@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { Analytics } from '@vercel/analytics/next';
 import '../globals.css';
 import { getContent } from '@/lib/content';
 
@@ -34,7 +35,10 @@ export const metadata: Metadata = {
 export default function BengaliRootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="bn">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
